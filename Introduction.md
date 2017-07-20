@@ -1,6 +1,6 @@
-## Introduction
+## What is Helix?
 
-What is Helix? In a nutshell: it's a WebGL 3D engine\* built in Javascript.
+In a nutshell: it's a WebGL 3D engine\* built in Javascript.
 
 I didn't build it to compete with other Javascript 3D engines. Building and maintaining 3D engines is a sort of hobby of 
 mine. It allows me to experiment much more freely than when I'm confined to an existing engine. I do occasionally use it
