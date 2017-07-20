@@ -1,1 +1,2 @@
-Welcome to the helixjs wiki!
+Welcome to the Helix wiki!
+Just check the side bar for info, for now...
