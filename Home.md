@@ -10,6 +10,7 @@ Here are some examples:
 - [Physically based materials](http://derschmale.com/helix/examples/pbr/)
 - [Specular properties](http://derschmale.com/helix/examples/specular-properties/)
 - [Glossy reflections](http://derschmale.com/helix/examples/env-map-equirectangular/)
+- [Amazing Horse!](http://derschmale.com/lab/ah80s/)
 
 Especially for desktop, some of which may be intense (I haven't had the time to optimize them):
 
