@@ -50,11 +50,11 @@ group1.detach(modelInstance1);
 ```
 
 The scene graph can be queried and navigated using the following properties and methods on `HX.Scene` and `HX.SceneNode`:
-- numChildren: The number of immediate children of a node (so not grandchildren).
-- getChild(i): Gets the child at the given index. The index just indicates the order in which it is added, and has no real useful meaning (unlike in 2D scene graphs, where it usually is associated with render order).
-- contains(node): Indicates whether or not the given node is a direct child of the parent.
-- findNodeByName(name): Finds a childnode recursively that has a given name
-- findMaterialByName(name) : Finds a material assigned to a HX.ModelInstance somewhere in the scene graph.
-- applyFunction(fnc): Calls the function for every object in the scene graph.
-- acceptVisitor(visitor): Accepts a scene graph visitor. This is beyond the scope of this article.
+- `numChildren`: The number of immediate children of a node (so not grandchildren).
+- `getChild(i)`: Gets the child at the given index. The index just indicates the order in which it is added, and has no real useful meaning (unlike in 2D scene graphs, where it usually is associated with render order).
+- `contains(node)`: Indicates whether or not the given node is a direct child of the parent.
+- `findNodeByName(name)`: Finds a childnode recursively that has a given name
+- `findMaterialByName(name)` : Finds a material assigned to a HX.ModelInstance somewhere in the scene graph.
+- `applyFunction(fnc)`: Calls the function for every object in the scene graph.
+- `acceptVisitor(visitor)`: Accepts a scene graph visitor. This is beyond the scope of this article.
 
