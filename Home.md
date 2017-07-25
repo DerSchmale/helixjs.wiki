@@ -1,3 +1,5 @@
+![Helix Logo](http://derschmale.com/helix/helix-logo-300.jpg)
+
 Welcome to the Helix wiki!
 
 Just check the side bar for info, or the following links:
