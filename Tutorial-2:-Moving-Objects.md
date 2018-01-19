@@ -58,7 +58,7 @@ function update(dt)
 {
 	// animate
 	angle += dt / 1000;
-	modelInstance.rotation.fromAxisAngle(HX.Float4.Y_AXIS, angle);
+	modelInstance.rotation.fromAxisAngle(HX.Float4.Z_AXIS, angle);
 	
 	// and render!
 	renderer.render(camera, scene, dt);
