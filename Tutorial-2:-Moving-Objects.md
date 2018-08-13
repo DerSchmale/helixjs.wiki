@@ -7,7 +7,7 @@ Now that we have a beautiful red sphere from the previous tutorial on the stage,
 - `rotation`: a `HX.Quaternion` object describing the object's rotation. Quaternions scare many people because of the maths involved, but just consider them "rotation" objects instead. You probably won't need to deal with them in any other way. The `HX.Quaternion` class exposes functions to deal with the rotations through Euler angles, Tait-Bryan angles, or axis/angle combinations.
 - `scale`: a `HX.Float4` object with scale values for each axis (x, y, z)
 
-These properties are always relative to the parent object (in this case, the scene root), but you could create a `HX.SceneNode` object to group objects together. Refer to the scene graph document [link] for more information about this. So, how about we change an object's position? Continuing on from the previous tutorial, adapt `initScene` to contain the extra line:
+These properties are always relative to the parent object (in this case, the scene root), but you could create a `HX.SceneNode` or a `HX.Entity` object to group objects together. Refer to the [Scene Graph documentation](https://github.com/DerSchmale/helixjs/wiki/2.-The-Scene-Graph) for more information about this. So, how about we change an object's position? Continuing on from the previous tutorial, adapt `initScene` to contain the extra line:
 
 ```
 function initScene()
@@ -19,15 +19,16 @@ function initScene()
     {
         radius:.25
     });
-        var modelInstance = new HX.ModelInstance(primitive, material)
-        modelInstance.position.x = 0.5;
-    scene.attach(modelInstance);
+    var meshInstance = new HX.MeshInstance(primitive, material)
+    var entity = new HX.Entity(meshInstance);
+    entity.position.x = 0.5;
+    scene.attach(entity);
 };
 ```
 
 And there it goes, it moves 0.5 to the right! You can get rid of that line now. Another way to update an object's transformation is by directly manipulating the matrix property. If you like your algebra, it's a powerful way to get things done.
 
-*Note: I recommend using a familiar real-world unit for your project such as meters, centimeters, or the medieval unit of your choosing, rather than some arbitrary values that grew out of nowhere. If your models don't match a real scale, try rescaling them. This way, you can more easily reason about values properly instead of finding magical numbers. When using lights, the intensities that will be required will depend on the scale used, and this will allow you to convert lighting sensibly between projects with possibly different scales.*
+*Note: I recommend using a familiar real-world unit for your project such as meters, centimeters, or the medieval unit of your choosing, rather than some arbitrary values that grew out of nowhere. If your models don't match a real scale, try scaling them. This way, you can more easily reason about values properly instead of finding magical numbers. When using lights, the intensities that will be required will depend on the scale used, and this will allow you to convert lighting sensibly between projects with possibly different scales.*
 
 I guess you'll want to animate the thing a bit, too. There's two ways to go about it; one is quick and dirty, the other involves some more work but is highly recommended for larger projects and more complex behaviours.
 
@@ -38,7 +39,7 @@ The easiest way to animate the object in this case is by just using the update f
 
 ```
 // more dirty globals, but it's just for demonstrational purposes.
-var modelInstance;
+var entity;
 var angle = 0;
 
 function initScene()
@@ -50,30 +51,31 @@ function initScene()
     {
         radius:.25
     });
-        modelInstance = new HX.ModelInstance(primitive, material);
-    this.scene.attach(modelInstance);
+    var meshInstance = new HX.MeshInstance(primitive, material)
+    entity = new HX.Entity(meshInstance);
+    scene.attach(entity);
 };
 
 function update(dt)
 {
 	// animate
 	angle += dt / 1000;
-	modelInstance.rotation.fromAxisAngle(HX.Float4.Z_AXIS, angle);
+	entity.rotation.fromAxisAngle(HX.Float4.Z_AXIS, angle);
 	
 	// and render!
 	renderer.render(camera, scene, dt);
 };
 ```
 
-And here we see an example of how to easily update the dreaded Quaternion! Quaternion.fromAxisAngle updates the rotation so that the object is rotated around a given axis with the provided angle. You'll notice the use of update's dt parameter, which is the amount of milliseconds passed since the last update. Using this value allows us to update objects consistently with respect to real time in the face of inconsistent frame rates and other calamities.
+And here we see an example of how to easily update the dreaded `rotation` Quaternion! Quaternion.fromAxisAngle updates the rotation so that the object is rotated around a given axis with the provided angle. You'll notice the use of update's `dt` parameter, which is the amount of milliseconds passed since the last update. Using this value allows us to update objects consistently with respect to real time in the face of inconsistent frame rates and other calamities.
 
 *Note: Angles in Helix are always in radians, not degrees, because degrees are silly.*
 
 # Components
 
-For what we're doing, this approach is going to seem like a whole lot of overkill, and I'd agree. However, once you'll want to do more than just rotate an object, you'll find that this approach is cleaner, more modular, more reusable, more shareable, more magical, more freedomfighterly, etc. etc. It involves components. I recommend checking out the Entity/Component  documentation page [link], but in short: all 3D objects are entities, and all entities can have components assigned to them. Components are updated every frame and contain code to manipulate the entities they're assigned to without having to call any update methods manually.
+For what we're doing, the following approach will seem like overkill, and I'd agree. However, once you'll want to do more than just rotate an object, you'll find that this approach is cleaner, more modular, more reusable, more shareable, more magical, more freedomfighterly, etc. etc. It involves components. I recommend checking out the [Entity/Component  documentation page](https://github.com/DerSchmale/helixjs/wiki/6.-The-Entity-Component-System), but in short: all 3D objects are entities, and all entities can have components assigned to them. Components are updated every frame and contain code to manipulate the entities they're assigned to without having to call any update methods manually.
 
-To create the above animation (undo the changes done in the previous step), we need to create a class that extends Component, in that glorious Javascript way!
+To create the above animation (undo the changes done in the previous step), we need to create a class that extends Component. Notice the line `HX.Component.create(RotateComponent)` which is similar to the usual `Object.create` but takes care of some internals required for component management.
 
 ```
 function RotateComponent()
@@ -83,15 +85,15 @@ function RotateComponent()
     this._speed = 1.0;
 }
 
-AnimateOrbitComponent.prototype = Object.create(HX.Component.prototype);
+HX.Component.create(RotateComponent);
 
-AnimateOrbitComponent.prototype.onAdded = function()
+RotateComponent.prototype.onAdded = function()
 {
     // reset angle when added to an entity
     this._angle = 0;
 }
 
-AnimateOrbitComponent.prototype.onUpdate = function(dt)
+RotateComponent.prototype.onUpdate = function(dt)
 {
     this._angle += dt/1000.0 * this._speed;
     this.entity.rotation.fromAxisAngle(HX.Float4.Y_AXIS, angle);
