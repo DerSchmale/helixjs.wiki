@@ -6,7 +6,9 @@ Just check the side bar for info, or the following links:
 
 Documentation:
 
-[Class reference](http://www.derschmale.com/helix/docs/helix-core/)
+- [Core module class reference](https://derschmale.github.io/helixjs/docs/helix-core/)
+- [IO module class reference](https://derschmale.github.io/helixjs/docs/helix-io/)
+- [Physics module class reference](https://derschmale.github.io/helixjs/docs/helix-physics/)
 
 Some examples:
 
