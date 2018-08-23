@@ -18,8 +18,15 @@ mouse.map(HX.Mouse.BUTTON_RIGHT, "shoot_alt");
 input.enable(mouse);
 
 var keyboard = new HX.Keyboard();
+
+// map using the new keyboard location mechanism
 keyboard.map("Space", "shoot_main");
 keyboard.map("ShiftLeft", "shoot_alt");
+
+// In case the above is unsupported by the browser, provide the old fallback
+keyboard.map(32, "shoot_main");
+keyboard.map(16, "shoot_alt");
+
 input.enable(keyboard);
 ```
 
