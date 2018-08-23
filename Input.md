@@ -23,7 +23,7 @@ var keyboard = new HX.Keyboard();
 keyboard.map("Space", "shoot_main");
 keyboard.map("ShiftLeft", "shoot_alt");
 
-// In case the above is unsupported by the browser, provide the old fallback
+// In case the above is unsupported by the browser, provide the old keycodes as fallback
 keyboard.map(32, "shoot_main");
 keyboard.map(16, "shoot_alt");
 
