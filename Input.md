@@ -68,11 +68,6 @@ All of these work similar to above, except `Gamepad`. Refer to `OrbitController`
 Gamepads work a bit differently because of the way browsers handle them. There may be none, one or many gamepads connected to your PC, and most of the time, they're not available until you interact with them (for security reasons). Instead, we need to query the available gamepads and listen for newly connected ones:
 
 ```
-var input = new HX.Input();
-
-var gamepads = HX.getGamepads();
-gamepads.forEach(onGamepadConnected);
-HX.onGamepadConnected.bind(onGamepadConnected);
 
 function onGamepadConnected(gamepad)
 {
@@ -91,6 +86,13 @@ function onGamepadDisonnected(gamepad)
 {
    input.disable(gamepad);
 }
+
+var input = new HX.Input();
+
+var gamepads = HX.getGamepads();
+gamepads.forEach(onGamepadConnected);
+HX.onGamepadConnected.bind(onGamepadConnected);
+HX.onGamepadDisconnected.bind(onGamepadDiconnected);
 
 input.onAction.bind((action, value) => {
    if (action === "shoot" && value)
