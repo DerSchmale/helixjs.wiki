@@ -82,7 +82,7 @@ function onGamepadConnected(gamepad)
    gamepad.map(HX.Gamepad.STICK_RY, "lookY");
 }
 
-function onGamepadDisonnected(gamepad)
+function onGamepadDisconnected(gamepad)
 {
    input.disable(gamepad);
 }
