@@ -1,6 +1,6 @@
 ## General Input
 
-While you could handle user input using the native Javascript APIs, Helix provides a useful API to make things easier. It wraps a lot of the default boilerplate code you'd normally encounter in a 3D/game project and it makes mapping multiple input types to the same responses much easier. Enter the `HX.Input` class.
+While you could handle user input using the native Javascript APIs, Helix provides a useful API to make things easier. It wraps a lot of the default boilerplate code you'd normally encounter in a 3D/game project and it makes mapping multiple input types to the same responses much easier. Initializing controllers can happen once, while the rest of the app can just listen to actions rather than polling and handling several input devices. Enter the `HX.Input` class.
 
 The basic idea is this:
 - You enable one or more input types, such as `HX.Mouse`, `HX.Keyboard`, or `HX.Touch`.
