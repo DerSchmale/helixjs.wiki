@@ -1,8 +1,8 @@
 Lights are an important aspect in a scene, allowing objects to be shaded. All lights are added to a scene as Components belonging to an Entity.
 
-# Lighting modes
+# Lighting models
 
-Lighting in Helix is separated from geometry code in Helix. This allows you to use the same geometry code without having to worry which kind of lighting model you wish to apply. There are some default lighting modes supplied through the `HX.LightingMode` namespace:
+Lighting in Helix is separated from geometry code in Helix. This allows you to use the same geometry code without having to worry which kind of lighting model you wish to apply. There are some default lighting models supplied through the `HX.LightingModel` namespace:
 - `Unlit`: No lighting is applied (this is the default lighting mode unless something else is assigned)
 - `GGX`: A physically plausible lighting model
 - `BlinnPhong`: Traditional Blinn-Phong lighting adapted to be energy-conserving.
@@ -192,7 +192,15 @@ material.fixedLights = [ light1, light2 ];
 ```
 This prevents the engine from having to figure out which lights affect the object, providing a potentially immense performance improvement. **In most cases, you'll be wanting to use this method**. 
 
-Note that you need to set the light _Components_, not the Entities!
+Note that you need to assign the light _Components_, not the Entities!
+
+If you don't care about selecting lights, and just want to assign **all** lights to **all** materials, Helix provides a way to automatically assign and update the `fixedLights` property in the form of the system `FixedLightsSystem`:
+
+```
+scene.startSystem(new HX.FixedLightsSystem());
+```
+
+When started, all materials in the scene will have every light assigned to them. Removing and updating lights updates them. Since this will need to recompile the shaders and this is quite a slow operation, it may not update all the materials in the same frame but delay updates in order to keep more consistent frame rates.
 
 ## Ambient occlusion
 
