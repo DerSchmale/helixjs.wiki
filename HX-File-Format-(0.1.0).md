@@ -214,13 +214,13 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKELETON_ANIMATION`**
 
-## KeyFrame
+## KEY_FRAME
 
 ### Property types:
 * **`TIME` (110)**: `float32` (milliseconds)
-* _**`DATA_TYPE` (6)**_: `uint8`: one of the data types. Must precede `VALUE`. May not be omitted if `VALUE` is defined.
-* _**`NUM_DATA_COMPONENTS` (7)**_: `uint8`: one of the data types. Must precede `VALUE`. Defaults to 1.
-* _**`VALUE` (8)**_: A list of values of length and type defined by `NUM_DATA_COMPONENTS` and `DATA_TYPE`. May be omitted if an object is _linked_ to the value.
+* _**`DATA_TYPE` (6)**_: `uint8`: one of the data types. Must precede `VALUE`. Defaults to `float32` (30)
+* _**`VALUE_TYPE` (7)**_: `uint8`: 0: scalar, 1: 3D Vector, 2: 4D Vector, 3: Quaternion. Must precede `VALUE`. Defaults to 0.
+* _**`VALUE` (8)**_: A list of values of length and type defined by `VALUE_TYPE` and `DATA_TYPE`. May be omitted if an object is _linked_ to the value.
 
 ### Possible child objects:
 * **`SKELETON_POSE`**
