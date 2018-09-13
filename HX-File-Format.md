@@ -29,12 +29,15 @@ The header block contains meta-data and export options. It looks as follows:
     * **Value**: The size and meaning of the data depends on the property type.
 
 ## Header property types
+
+All optional properties are listed in _italics_.
+
 * **`NULL` (0):** Value is empty. Signifies the end of the property list.
 * **`VERSION` (10):** Value is a 0-ended `char string`. Currently "0.1.0"
-* **`GENERATOR` (11):** Value is 0-ended `char string` describing the exporter that generated the file.
-* **`PAD_ARRAYS` (12):** Value is a `bool` byte containing 0 or 1. If 1, vertex and index data start aligned with their own element size to allow more efficient parsing. For example: a list of `float32` elements (each 4 bytes), will start on the next offset that's a multiple of 4. The bytes before that must be padded with 0.
-* **`DEFAULT_SCENE_INDEX` (13):** Value is a `uint8`, signifying the index of the default scene (the index refers to Nth _scene_ listed, not Nth _object_ in the list).
-* **`LIGHTING_MODE` (14):** Value is a `uint8`, defining how lights are assigned to materials. 0 = No Lighting, 1 = Fixed (all lights are assigned to `material.fixedLights`), 2 = Dynamic (multi-pass rendering or tiled rendering in WebGL 2)
+* _**`GENERATOR` (11):**_ Value is 0-ended `char string` describing the exporter that generated the file.
+* _**`PAD_ARRAYS` (12):**_ Value is a `bool` byte containing 0 or 1. If 1, vertex and index data start aligned with their own element size to allow more efficient parsing. For example: a list of `float32` elements (each 4 bytes), will start on the next offset that's a multiple of 4. The bytes before that must be padded with 0. Defaults to 0.
+* _**`DEFAULT_SCENE_INDEX` (13):**_ Value is a `uint8`, signifying the index of the default scene (the index refers to Nth _scene_ listed, not Nth _object_ in the list). Defaults to 0
+* _**`LIGHTING_MODE` (14):**_ Value is a `uint8`, defining how lights are assigned to materials. 0 = No Lighting, 1 = Fixed (all lights are assigned to `material.fixedLights`), 2 = Dynamic (multi-pass rendering or tiled rendering in WebGL 2). Defaults to 0.
 
 Note the `NULL` (0) property type. The property list must always be closed with this type identifier; when the parser finds 0 where the next property type identifier would be, it knows it has reached the end.
 
@@ -51,7 +54,7 @@ The object list is structured similarly to the header property list. It is a suc
 The property list for each object follows the same logic as the header property list and is also closed with a NULL identifier. Which properties are supported for each object type is listed under the object type descriptions at the end of the document. The object list itself also ends with a `NULL`. That means there's two consecutive NULL markers at the end of the object list: one for the end of the last object's property list, and one to indicate the end of the object list!
 Each object type maps to a concrete object in Helix. 
 
-## Object property types
+## Object types
 
 * **`NULL` (0):** signifies the end of the object list
 * **`SCENE` (1)** 
@@ -90,12 +93,14 @@ The meta data tag gives some more info about the link in question, and its concr
 
 # Detailed info per object
 
+All optional properties are listed in _italics_.
+
 ## AMBIENT_LIGHT
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
-* **`COLOR` (4)**: 3 `float32` (rgb)
-* **`INTENSITY` (40)**: `float32`
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`COLOR` (4)**_: 3 `float32` (rgb)
+* _**`INTENSITY` (40)**_: `float32`
 
 ### Possible child objects:
 _None_
@@ -103,32 +108,30 @@ _None_
 ## ANIMATION_CLIP
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
+* _**`NAME` (1)**_: 0-ended `string`
 
 ### Possible child objects:
 * **KEY_FRAME**
 
-### Possible
-
 ## BASIC_MATERIAL
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
-* **`COLOR` (4)**: 3 `float32` (rgb)
-* **`USE_VERTEX_COLORS` (60)**: `bool`: The mesh requires a `hx_vertexColor` attribute for this to work.
-* **`ALPHA` (61)**: `bool` (`uint8`: 0 or )`
-* **`EMISSIVE_COLOR (62)`**: 3 `float32` (rgb)
-* **`SPECULAR_MAP_MODE` (63)**: `uint8`: 1 = roughness, 2 = roughness/normal reflectance/metallicness, 3 = roughness shared with normal map, 4 = metallic/roughness
-* **`METALLICNESS` (64)**: `float32`
-* **`SPECULAR_REFLECTANCE` (65)**: `float32`: The minimum specular reflectance (the F0 factor in the fresnel equation).
-* **`ROUGHNESS` (66)**: `float32`
-* **`ROUGHNESS_RANGE(67)`**: `float32`
-* **`ALPHA_THRESHOLD` (68)**: `float32`
-* **`LIGHTING_MODEL` (69)**: `uint8`: 0 = unlit, 1 = GGX, 2 = GGX with geometrical attenuation, 3 = Blinn Phong. If omitted, it uses the `InitOptions`' default value.
-* **`CULL_MODE` (70)**: `uint8`: 0 = none, 1 = front, 2 = back, 3 = all
-* **`BLEND_STATE` (71)**: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
-* **`WRITE_DEPTH` (72)**: `bool`
-* **`WRITE_COLOR` (73)**: `bool`
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`COLOR` (4)**_: 3 `float32` (rgb)
+* _**`USE_VERTEX_COLORS` (60)**_: `bool`: The mesh requires a `hx_vertexColor` attribute for this to work.
+* _**`ALPHA` (61)**_: `bool` (`uint8`: 0 or )`
+* _**`EMISSIVE_COLOR (62)`**_: 3 `float32` (rgb)
+* _**`SPECULAR_MAP_MODE` (63)**_: `uint8`: 1 = roughness, 2 = roughness/normal reflectance/metallicness, 3 = roughness shared with normal map, 4 = metallic/roughness
+* _**`METALLICNESS` (64)**_: `float32`
+* _**`SPECULAR_REFLECTANCE` (65)**_: `float32`: The minimum specular reflectance (the F0 factor in the fresnel equation).
+* _**`ROUGHNESS` (66)**_: `float32`
+* _**`ROUGHNESS_RANGE(67)`**_: `float32`
+* _**`ALPHA_THRESHOLD` (68)**_: `float32`
+* _**`LIGHTING_MODEL` (69)**_: `uint8`: 0 = unlit, 1 = GGX, 2 = GGX with geometrical attenuation, 3 = Blinn Phong. If omitted, it uses the `InitOptions`' default value.
+* **`CULL_MODE` (70)**_: `uint8`: 0 = none, 1 = front, 2 = back, 3 = all
+* **`BLEND_STATE` (71)**_: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
+* **`WRITE_DEPTH` (72)**_: `bool`
+* **`WRITE_COLOR` (73)**_: `bool`
 
 ### Possible child objects:
 
@@ -143,14 +146,13 @@ _None_
 
 ## BLEND_STATE
 ### Property types:
-* **`URL` (2)**: 0-ended `string` pointing to the texture file
-* **`COLOR_ALPHA` (5)**: 4 `float32` (rgba)
-* **`BLEND_STATE_SRC_FACTOR` (80)**: `uint8`: see below
-* **`BLEND_STATE_DST_FACTOR` (81)**: `uint8`: see below
-* **`BLEND_STATE_OPERATOR` (82)**: `uint8`: see below
-* **`BLEND_STATE_SRC_FACTOR_ALPHA` (83)**: `uint8`: see below
-* **`BLEND_STATE_DST_FACTOR_ALPHA` (84)**: `uint8`: see below
-* **`BLEND_STATE_OPERATOR_ALPHA` (85)**: `uint8`: see below
+* _**`COLOR_ALPHA` (5)**_: 4 `float32` (rgba)
+* _**`BLEND_STATE_SRC_FACTOR` (80)**_: `uint8`: see below
+* _**`BLEND_STATE_DST_FACTOR` (81)**_: `uint8`: see below
+* _**`BLEND_STATE_OPERATOR` (82)**_: `uint8`: see below
+* _**`BLEND_STATE_SRC_FACTOR_ALPHA` (83)**_: `uint8`: see below
+* _**`BLEND_STATE_DST_FACTOR_ALPHA` (84)**_: `uint8`: see below
+* _**`BLEND_STATE_OPERATOR_ALPHA` (85)**_: `uint8`: see below
 
 The various factors are:
 * 0: ZERO
@@ -178,10 +180,10 @@ _None_
 ## DIR_LIGHT
 
 ### Property types:
-* **`NAME` (1)** 0-ended `string`
-* **`CAST_SHADOWS` (2)**: `bool`
-* **`COLOR` (4)**: 3 `float32` (rgb)
-* **`INTENSITY` (40): `float32`
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`CAST_SHADOWS` (2)**_: `bool`
+* _**`COLOR` (4)**_: 3 `float32` (rgb)
+* _**`INTENSITY` (40)**_: `float32`
 
 ### Possible child objects:
 _None_
@@ -189,11 +191,11 @@ _None_
 ## ENTITY
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
-* **`POSITION` (30)** 3 `float32` (xyz)
-* **`ROTATION` (31)** 4 `float32` (xyzw quaternion)
-* **`SCALE` (32)** 3 `float32` (xyz)
-* **`VISIBLE` (33)** `uint8`: 1 or 0
+* _**`NAME` (1)**_: 0-ended string
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32` (xyz)
+* _**`VISIBLE` (33)**_: `uint8`: 1 or 0
 
 ### Possible child objects:
 
@@ -216,9 +218,9 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 
 ### Property types:
 * **`TIME` (110)**: `float32` (milliseconds)
-* **`DATA_TYPE` (6)**: `uint8`: one of the data types. May be omitted, but must appear before VALUE
-* **`NUM_DATA_COMPONENTS` (7)**: `uint8`: one of the data types. May be omitted (default = 1), but must appear before VALUE
-* **`VALUE` (8)**: A list of values of length and type defined by NUM_DATA_COMPONENTS and DATA_TYPE. May be omitted if an object is _linked_ to the value.
+* _**`DATA_TYPE` (6)**_: `uint8`: one of the data types. Must precede `VALUE`. May not be omitted if `VALUE` is defined.
+* _**`NUM_DATA_COMPONENTS` (7)**_: `uint8`: one of the data types. Must precede `VALUE`. Defaults to 1.
+* _**`VALUE` (8)**_: A list of values of length and type defined by `NUM_DATA_COMPONENTS` and `DATA_TYPE`. May be omitted if an object is _linked_ to the value.
 
 ### Possible child objects:
 * **`SKELETON_POSE`**
@@ -226,8 +228,8 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ## LIGHT_PROBE
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
-* **`INTENSITY` (40)**: `float32`
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`INTENSITY` (40)**_: `float32`
 
 ### Possible child objects:
 * **`TEXTURE_2D`**: An equirectangular 360 texture. Meta tags are the same as for `TEXTURE_CUBE`.
@@ -235,16 +237,17 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
     * 0: diffuse probe texture
     * 1: specular probe texture
 
+
 ## MESH
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
+* _**`NAME` (1)**_: 0-ended `string`
 * **`NUM_VERTICES` (20)**: 1 `uint32`
 * **`NUM_INDICES` (21)**: 1 `uint32`
-* **`ELEMENT_TYPE` (22)**: 1 `uint8`: 0 = points, 1 lines, 2 = line_strip, 3 = line_loop, 4 = triangles, 5 = triangle_strip, 6 = triangle_fan
-* **`INDEX_TYPE` (23)**: 1 `uint8`: Value is a data type of `uint16` (21) or `uint32` (22). Use `uint32` only if the vertex count is too high for `uint16`.
+* _**`ELEMENT_TYPE` (22)**_: 1 `uint8`: 0 = points, 1 lines, 2 = line_strip, 3 = line_loop, 4 = triangles (default), 5 = triangle_strip, 6 = triangle_fan
+* _**`INDEX_TYPE` (23)**_: 1 `uint8`: Value is a data type of `uint16` (21) or `uint32` (22). Use `uint32` only if the vertex count is too high for `uint16`. Must precede `INDEX_DATA`. Defaults to `uint16`.
 * **`INDEX_DATA` (24)**: A list of elements of type `INDEX_TYPE` and length `NUM_INDICES`. If the header defines `PAD_ARRAYS` as `1`, this list will start at the nearest offset that's a multiple of 2 (`uint16`) or 4 (`uint32`)
-* **`VERTEX_ATTRIBUTE` (25)**: a 0-ended `string` (`name`), followed by 3 `uint8`s: `numComponents`, `dataType`, `streamIndex`. `dataType` must currently be `float32` (30).
+* **`VERTEX_ATTRIBUTE` (25)**: a 0-ended `string` (`name`), followed by 3 `uint8`s: `numComponents`, `dataType`, `streamIndex`. `dataType` must currently be `float32` (30). Must precede `VERTEX_STREAM_DATA`. 
 * **`VERTEX_STREAM_DATA` (26)**: A list of `float32`s: vertex-data for a single vertex stream as layed out in the several `VERTEX_ATTRIBUTE` properties. This is the same as you would pass the vertex data to a `Mesh` manually.
 
 `VERTEX_ATTRIBUTE` usually appears multiple times. Names for the default attributes are: `hx_position` (`numComponents`: 3), `hx_texcoord` (`numComponents`: 2), `hx_normal` (`numComponents`: 3), `hx_tangent` (`numComponents`: 4), `hx_jointIndices` (`numComponents`: 4), `hx_jointWeights` (`numComponents`: 4).
@@ -261,8 +264,8 @@ _None_
 ## MESH_INSTANCE
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
-* **`CAST_SHADOWS` (2)**: `bool`
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`CAST_SHADOWS` (2)**_: `bool`
 
 ### Possible child objects:
 * **`MESH`**
@@ -271,12 +274,12 @@ _None_
 
 ## PERSPECTIVE_CAMERA
 ### Property types:
-* **`NAME` (1)** 0-ended string
-* **`POSITION` (30)**: 3 `float32` (xyz)
-* **`ROTATION` (31)**: 4 `float32` (xyzw quaternion)
-* **`SCALE` (32)**: 3 `float32`(xyz)
-* **`CLIP_DISTANCES` (90)**: 2 `float32`: near and far distances
-* **`FOV (91)`**: `float32`: vertical field of view (radians)
+* _**`NAME` (1)**_: 0-ended string
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32`(xyz)
+* _**`CLIP_DISTANCES` (90)**_: 2 `float32`: near and far distances
+* _**`FOV (91)`**_: `float32`: vertical field of view (radians)
 
 ### Possible child objects
 Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
@@ -295,11 +298,11 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ## POINT_LIGHT
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
-* **`CAST_SHADOWS` (2)**: `bool`
-* **`COLOR` (4)**: 3 `float32` (rgb)
-* **`INTENSITY` (40): `float32`
-* **`RADIUS` (41): `float32`
+* _**`NAME` (1)**_: 0-ended string
+* _**`CAST_SHADOWS` (2)**_: `bool`
+* _**`COLOR` (4)**_: 3 `float32` (rgb)
+* _**`INTENSITY` (40)**_: `float32`
+* _**`RADIUS` (41)**_: `float32`
 
 ### Possible child objects:
 _None_
@@ -307,7 +310,7 @@ _None_
 ## SCENE
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
+* _**`NAME` (1)**_: 0-ended `string`
 
 ### Possible child objects:
 
@@ -323,11 +326,11 @@ Any subclass of `SceneNode`.
 Usually not written in favor of ENTITY.
 
 ### Property types:
-* **`NAME` (1)**: 0-ended string
-* **`POSITION` (30)**: 3 `float32` (xyz)
-* **`ROTATION` (31)**: 4 `float32` (xyzw quaternion)
-* **`SCALE` (32)**: 3 `float32` (xyz)
-* **`VISIBLE` (33)**: `bool`
+* _**`NAME` (1)**_: 0-ended string
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32` (xyz)
+* _**`VISIBLE` (33)**_: `bool`
 
 ### Possible child objects:
 
@@ -342,7 +345,7 @@ Any object that is an instance of a subclass of `SceneNode`, or a `Skeleton`.
 ## SKELETON
 
 ### Property types:
-* **`NAME` (1)**: 0-ended string
+* _**`NAME` (1)**_: 0-ended string
 
 ### Possible child objects:
 * **`SKELETON_JOINT`**: Only the root joints
@@ -359,7 +362,7 @@ _None_
 ## SKELETON_JOINT
 
 ### Property types:
-* **`NAME` (1)**: 0-ended string
+* _**`NAME` (1)**_: 0-ended string
 * **`INVERSE_BIND_POSE` (100)**: 12 `float32`: a matrix in column-major order ignoring the last row (always is 0, 0, 0, 1)
 
 ### Possible child objects:
@@ -368,40 +371,40 @@ _None_
 ## SKELETON_POSE
 
 ### Property types:
-* **`POSITION` (30)** 3 `float32` (xyz)
-* **`ROTATION` (31)** 4 `float32` (xyzw quaternion)
-* **`SCALE` (32)** 3 `float32` (xyz)
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32` (xyz)
 
 Properties may be omitted but if present, every property needs to appear once for every joint in the same order as the joints were linked to the skeleton.
 
 ## SPOT_LIGHT
 
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
-* **`CAST_SHADOWS` (2)**: `bool`
-* **`COLOR` (4)**: 3 `float32` (rgb)
-* **`INTENSITY` (40): `float32`
-* **`RADIUS` (41): `float32`
-* **`SPOT_ANGLES` (42): 2 `float32`: inner and outer cone angles (radians)
+* _**`NAME` (1)**_: 0-ended `string`
+* _**`CAST_SHADOWS` (2)**_: `bool`
+* _**`COLOR` (4)**_: 3 `float32` (rgb)
+* _**`INTENSITY` (40)**_: `float32`
+* _**`RADIUS` (41)**_: `float32`
+* _**`SPOT_ANGLES` (42)**_: 2 `float32`: inner and outer cone angles (radians)
 
 ### Possible child objects:
 _None_
 
 ## TEXTURE_2D
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
+* _**`NAME` (1)**_: 0-ended `string`
 * **`URL` (2)**: 0-ended `string` pointing to the texture file
-* **`WRAP_MODE` (50)**: `uint8`: 0 = clamp, 1 = wrap
-* **`FILTER` (50)**: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
+* _**`WRAP_MODE` (50)**_: `uint8`: 0 = clamp, 1 = wrap
+* _**`FILTER` (50)**_: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
 
 ### Possible child objects:
 _None_
 
 ## TEXTURE_CUBE
 ### Property types:
-* **`NAME` (1)**: 0-ended `string`
+* _**`NAME` (1)**_: 0-ended `string`
 * **`URL` (2)**: 0-ended `string` pointing to the texture file
-* **`FILTER` (50)**: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
+* _**`FILTER` (50)**_: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
 
 ### Possible child objects:
 _None_
