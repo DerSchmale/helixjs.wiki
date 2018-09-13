@@ -79,6 +79,7 @@ Each object type maps to a concrete object in Helix.
 * **`SKELETON_ANIMATION` (20)**
 * **`SKELETON_POSE` (21)**
 * **`KEY_FRAME` (22)**
+* **`SKYBOX` (23)**
 
 # Link List
 
@@ -320,6 +321,7 @@ Any subclass of `SceneNode`.
 * **`ENTITY`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
+* **`SKYBOX`**
 
 ## SCENE_NODE
 
@@ -376,6 +378,15 @@ _None_
 * _**`SCALE` (32)**_: 3 `float32` (xyz)
 
 Properties may be omitted but if present, every property needs to appear once for every joint in the same order as the joints were linked to the skeleton.
+
+## SKYBOX
+
+### Property types:
+* _**`NAME` (1)**_: 0-ended `string`
+
+### Possible child object:
+* _**`TEXTURE_2D`**_ Equirectangular 360 texture
+* _**`TEXTURE_CUBE`**_
 
 ## SPOT_LIGHT
 
