@@ -120,7 +120,8 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 
 ### Property types:
 * **`NAME` (1)**: 0-ended `string`
-* **`USE_VERTEX_COLORS` (60)**: 
+* **`COLOR` (4)**: 3 `float32` (rgb)
+* **`USE_VERTEX_COLORS` (60)**: `bool`: The mesh requires a `hx_vertexColor` attribute for this to work.
 * **`ALPHA` (61)**: `bool` (`uint8`: 0 or )`
 * **`EMISSIVE_COLOR (62)`**: 3 `float32` (rgb)
 * **`SPECULAR_MAP_MODE` (63)**: `uint8`: 1 = roughness, 2 = roughness/normal reflectance/metallicness, 3 = roughness shared with normal map, 4 = metallic/roughness
@@ -168,6 +169,17 @@ bitangent = cross(tangent, normal) * tangent.w;
 
 ### Possible child objects:
 _None_
+
+## MESH_INSTANCE
+
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+* **`CAST_SHADOWS` (2)**: `bool`
+
+### Possible child objects:
+* **`MESH`**
+* **`MATERIAL`**
+* **`SKELETON`**
 
 ## SCENE
 
