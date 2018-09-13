@@ -275,6 +275,29 @@ _None_
 * **`MATERIAL`**
 * **`SKELETON`**
 
+## ORTHOGRAPHIC_CAMERA
+### Property types:
+* _**`NAME` (1)**_: 0-ended string
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32`(xyz)
+* _**`CLIP_DISTANCES` (90)**_: 2 `float32`: near and far distances
+* _**`HEIGHT (92)`**_: `float32`: vertical projection height
+
+### Possible child objects
+Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
+
+* **`SCENE_NODE`**
+* **`ENTITY`**
+* **`MESH_INSTANCE`**
+* **`DIR_LIGHT`**
+* **`SPOT_LIGHT`**
+* **`POINT_LIGHT`**
+* **`AMBIENT_LIGHT`**
+* **`LIGHT_PROBE`**
+* **`PERSPECTIVE_CAMERA`**
+* **`ORTHOGRAPHIC_CAMERA`**
+
 ## PERSPECTIVE_CAMERA
 ### Property types:
 * _**`NAME` (1)**_: 0-ended string
