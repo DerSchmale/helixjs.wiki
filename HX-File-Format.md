@@ -116,6 +116,15 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKELETON_ANIMATION`**
 
+## MATERIAL
+
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+* **`USE_VERTEX_COLORS`**: `bool` (`uint8`: 0 or )`
+* **`USE_VERTEX_COLORS`**: 
+* **`USE_VERTEX_COLORS`**: 
+* **`USE_VERTEX_COLORS`**: 
+* **`USE_VERTEX_COLORS`**: 
 ## MESH
 
 ### Property types:
