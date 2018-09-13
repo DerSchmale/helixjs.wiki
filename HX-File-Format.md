@@ -116,15 +116,36 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKELETON_ANIMATION`**
 
-## MATERIAL
+## BASIC_MATERIAL
 
 ### Property types:
 * **`NAME` (1)**: 0-ended `string`
-* **`USE_VERTEX_COLORS`**: `bool` (`uint8`: 0 or )`
-* **`USE_VERTEX_COLORS`**: 
-* **`USE_VERTEX_COLORS`**: 
-* **`USE_VERTEX_COLORS`**: 
-* **`USE_VERTEX_COLORS`**: 
+* **`USE_VERTEX_COLORS` (60)**: 
+* **`ALPHA` (61)**: `bool` (`uint8`: 0 or )`
+* **`EMISSIVE_COLOR (62)`**: 3 `float32` (rgb)
+* **`SPECULAR_MAP_MODE` (63)**: `uint8`: 1 = roughness, 2 = roughness/normal reflectance/metallicness, 3 = roughness shared with normal map, 4 = metallic/roughness
+* **`METALLICNESS` (64)**: `float32`
+* **`SPECULAR_REFLECTANCE` (65)**: `float32`: The minimum specular reflectance (the F0 factor in the fresnel equation).
+* **`ROUGHNESS` (66)**: `float32`
+* **`ROUGHNESS_RANGE(67)`**: `float32`
+* **`ALPHA_THRESHOLD` (68)**: `float32`
+* **`LIGHTING_MODEL` (69)**: `uint8`: 0 = unlit, 1 = GGX, 2 = GGX with geometrical attenuation, 3 = Blinn Phong. If omitted, it uses the `InitOptions`' default value.
+* **`CULL_MODE` (70)**: `uint8`: 0 = none, 1 = front, 2 = back, 3 = all
+* **`BLEND_STATE` (71)**: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
+* **`WRITE_DEPTH` (72)**: `bool`
+* **`WRITE_COLOR` (73)**: `bool`
+
+### Possible child objects:
+
+* **`BLEND_STATE`**
+* **`TEXTURE_2D`**, possible meta values:
+    * 0: color map
+    * 1: normal map
+    * 2: specular/roughness map
+    * 3: occlusion map
+    * 4: emission map
+    * 5: alpha mask map
+
 ## MESH
 
 ### Property types:
