@@ -131,10 +131,10 @@ _None_
 * _**`ROUGHNESS_RANGE(67)`**_: `float32`
 * _**`ALPHA_THRESHOLD` (68)**_: `float32`
 * _**`LIGHTING_MODEL` (69)**_: `uint8`: 0 = unlit, 1 = GGX, 2 = GGX with geometrical attenuation, 3 = Blinn Phong. If omitted, it uses the `InitOptions`' default value.
-* **`CULL_MODE` (70)**_: `uint8`: 0 = none, 1 = front, 2 = back, 3 = all
-* **`BLEND_STATE` (71)**_: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
-* **`WRITE_DEPTH` (72)**_: `bool`
-* **`WRITE_COLOR` (73)**_: `bool`
+* _**`CULL_MODE` (70)**_: `uint8`: 0 = none, 1 = front, 2 = back, 3 = all
+* _**`BLEND_STATE` (71)**_: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
+* _**`WRITE_DEPTH` (72)**_: `bool`
+* _**`WRITE_COLOR` (73)**_: `bool`
 
 ### Possible child objects:
 
