@@ -217,7 +217,8 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ### Property types:
 * **`TIME` (110)**: `float32` (milliseconds)
 * **`DATA_TYPE` (6)**: `uint8`: one of the data types. May be omitted, but must appear before VALUE
-* **`VALUE` (7)**: A single value of type defined by DATA_TYPE. May be omitted if an object is linked to the value.
+* **`NUM_DATA_COMPONENTS` (6)**: `uint8`: one of the data types. May be omitted (default = 1), but must appear before VALUE
+* **`VALUE` (8)**: A list of values of length and type defined by NUM_DATA_COMPONENTS and DATA_TYPE. May be omitted if an object is _linked_ to the value.
 
 ### Possible child objects:
 * **`SKELETON_POSE`**
