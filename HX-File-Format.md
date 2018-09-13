@@ -100,6 +100,14 @@ The meta data tag gives some more info about the link in question, and its concr
 ### Possible child objects:
 _None_
 
+## ANIMATION_CLIP
+
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+
+### Possible child objects:
+* **KEY_FRAME**
+
 ### Possible
 
 ## BASIC_MATERIAL
@@ -133,10 +141,44 @@ _None_
     * 4: emission map
     * 5: alpha mask map
 
+## BLEND_STATE
+### Property types:
+* **`URL` (2)**: 0-ended `string` pointing to the texture file
+* **`COLOR_ALPHA` (5)**: 4 `float32` (rgba)
+* **`BLEND_STATE_SRC_FACTOR` (80)**: `uint8`: see below
+* **`BLEND_STATE_DST_FACTOR` (81)**: `uint8`: see below
+* **`BLEND_STATE_OPERATOR` (82)**: `uint8`: see below
+* **`BLEND_STATE_SRC_FACTOR_ALPHA` (83)**: `uint8`: see below
+* **`BLEND_STATE_DST_FACTOR_ALPHA` (84)**: `uint8`: see below
+* **`BLEND_STATE_OPERATOR_ALPHA` (85)**: `uint8`: see below
+
+The various factors are:
+* 0: ZERO
+* 1: ONE
+* 2: SOURCE_COLOR
+* 3: ONE_MINUS_SOURCE_COLOR
+* 4: SOURCE_ALPHA
+* 5: ONE_MINUS_SOURCE_ALPHA
+* 6: DESTINATION_COLOR
+* 7: ONE_MINUS_DESTINATION_COLOR
+* 8: DESTINATION_ALPHA
+* 9: ONE_MINUS_DESTINATION_ALPHA
+* 10: SOURCE_ALPHA_SATURATE
+* 11: CONSTANT_ALPHA
+* 12: ONE_MINUS_CONSTANT_ALPHA
+
+The operator values:
+* 0: ADD
+* 1: SUBTRACT
+* 2: REVERSE_SUBTRACT
+
+### Possible child objects:
+_None_
+
 ## DIR_LIGHT
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
+* **`NAME` (1)** 0-ended `string`
 * **`CAST_SHADOWS` (2)**: `bool`
 * **`COLOR` (4)**: 3 `float32` (rgb)
 * **`INTENSITY` (40): `float32`
@@ -148,10 +190,10 @@ _None_
 
 ### Property types:
 * **`NAME` (1)** 0-ended string
-* **`POSITION` (30)** 3 float32 (xyz)
-* **`ROTATION` (31)** 4 float32 (xyzw quaternion)
-* **`SCALE` (32)** 3 float32(xyz)
-* **`VISIBLE` (33)** uint8: 1 or 0
+* **`POSITION` (30)** 3 `float32` (xyz)
+* **`ROTATION` (31)** 4 `float32` (xyzw quaternion)
+* **`SCALE` (32)** 3 `float32` (xyz)
+* **`VISIBLE` (33)** `uint8`: 1 or 0
 
 ### Possible child objects:
 
@@ -170,11 +212,21 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKELETON_ANIMATION`**
 
+## KeyFrame
+
+### Property types:
+* **`TIME` (110)**: `float32` (milliseconds)
+* **`DATA_TYPE` (6)**: `uint8`: one of the data types. May be omitted, but must appear before VALUE
+* **`VALUE` (7)**: A single value of type defined by DATA_TYPE. May be omitted if an object is linked to the value.
+
+### Possible child objects:
+* **`SKELETON_POSE`**
+
 ## LIGHT_PROBE
 
 ### Property types:
 * **`NAME` (1)**: 0-ended `string`
-* **`INTENSITY` (1)**: 0-ended `string`
+* **`INTENSITY` (40)**: `float32`
 
 ### Possible child objects:
 * **`TEXTURE_2D`**: An equirectangular 360 texture. Meta tags are the same as for `TEXTURE_CUBE`.
@@ -216,6 +268,29 @@ _None_
 * **`MATERIAL`**
 * **`SKELETON`**
 
+## PERSPECTIVE_CAMERA
+### Property types:
+* **`NAME` (1)** 0-ended string
+* **`POSITION` (30)**: 3 `float32` (xyz)
+* **`ROTATION` (31)**: 4 `float32` (xyzw quaternion)
+* **`SCALE` (32)**: 3 `float32`(xyz)
+* **`CLIP_DISTANCES` (90)**: 2 `float32`: near and far distances
+* **`FOV (91)`**: `float32`: vertical field of view (radians)
+
+### Possible child objects
+Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
+
+* **`SCENE_NODE`**
+* **`ENTITY`**
+* **`MESH_INSTANCE`**
+* **`DIR_LIGHT`**
+* **`SPOT_LIGHT`**
+* **`POINT_LIGHT`**
+* **`AMBIENT_LIGHT`**
+* **`LIGHT_PROBE`**
+* **`PERSPECTIVE_CAMERA`**
+* **`ORTHOGRAPHIC_CAMERA`**
+
 ## POINT_LIGHT
 
 ### Property types:
@@ -231,7 +306,7 @@ _None_
 ## SCENE
 
 ### Property types:
-* **`NAME` (1)**: 0-ended string
+* **`NAME` (1)**: 0-ended `string`
 
 ### Possible child objects:
 
@@ -248,10 +323,10 @@ Usually not written in favor of ENTITY.
 
 ### Property types:
 * **`NAME` (1)**: 0-ended string
-* **`POSITION` (30)**: 3 float32 (xyz)
-* **`ROTATION` (31)**: 4 float32 (xyzw quaternion)
-* **`SCALE` (32)**: 3 float32(xyz)
-* **`VISIBLE` (33)**: uint8: 1 or 0
+* **`POSITION` (30)**: 3 `float32` (xyz)
+* **`ROTATION` (31)**: 4 `float32` (xyzw quaternion)
+* **`SCALE` (32)**: 3 `float32` (xyz)
+* **`VISIBLE` (33)**: `bool`
 
 ### Possible child objects:
 
@@ -263,7 +338,6 @@ Any object that is an instance of a subclass of `SceneNode`, or a `Skeleton`.
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
 
-
 ## SKELETON
 
 ### Property types:
@@ -272,23 +346,61 @@ Any object that is an instance of a subclass of `SceneNode`, or a `Skeleton`.
 ### Possible child objects:
 * **`SKELETON_JOINT`**: Only the root joints
 
+
+## SKELETON_ANIMATION
+
+### Property types:
+_None_
+
+### Possible child objects:
+* **`ANIMATION_CLIP`**: Multiple can be added to create a clip library for crossfading.
+
 ## SKELETON_JOINT
 
 ### Property types:
 * **`NAME` (1)**: 0-ended string
+* **`INVERSE_BIND_POSE` (100)**: 12 `float32`: a matrix in column-major order ignoring the last row (always is 0, 0, 0, 1)
 
 ### Possible child objects:
 * **`SKELETON_JOINT`**
 
+## SKELETON_POSE
+
+### Property types:
+* **`POSITION` (30)** 3 `float32` (xyz)
+* **`ROTATION` (31)** 4 `float32` (xyzw quaternion)
+* **`SCALE` (32)** 3 `float32` (xyz)
+
+Properties may be omitted but if present, every property needs to appear once for every joint in the same order as the joints were linked to the skeleton.
+
 ## SPOT_LIGHT
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
+* **`NAME` (1)**: 0-ended `string`
 * **`CAST_SHADOWS` (2)**: `bool`
 * **`COLOR` (4)**: 3 `float32` (rgb)
 * **`INTENSITY` (40): `float32`
 * **`RADIUS` (41): `float32`
 * **`SPOT_ANGLES` (42): 2 `float32`: inner and outer cone angles (radians)
+
+### Possible child objects:
+_None_
+
+## TEXTURE_2D
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+* **`URL` (2)**: 0-ended `string` pointing to the texture file
+* **`WRAP_MODE` (50)**: `uint8`: 0 = clamp, 1 = wrap
+* **`FILTER` (50)**: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
+
+### Possible child objects:
+_None_
+
+## TEXTURE_CUBE
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+* **`URL` (2)**: 0-ended `string` pointing to the texture file
+* **`FILTER` (50)**: `uint8`: 0 = nearest, 2 = bilinear, 3 = trilinear, 4, anisotropic, 5 = nearest no mip, 6 = bilinear no mip
 
 ### Possible child objects:
 _None_
