@@ -90,31 +90,17 @@ The meta data tag gives some more info about the link in question, and its concr
 
 # Detailed info per object
 
-## ENTITY
+## AMBIENT_LIGHT
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
-* **`POSITION` (30)** 3 float32 (xyz)
-* **`ROTATION` (31)** 4 float32 (xyzw quaternion)
-* **`SCALE` (32)** 3 float32(xyz)
-* **`VISIBLE` (33)** uint8: 1 or 0
+* **`NAME` (1)**: 0-ended `string`
+* **`COLOR` (4)**: 3 `float32` (rgb)
+* **`INTENSITY` (40)**: `float32`
 
 ### Possible child objects:
+_None_
 
-Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
-
-* **`SCENE_NODE`**
-* **`ENTITY`**
-* **`SKELETON`**
-* **`MESH_INSTANCE`**
-* **`DIR_LIGHT`**
-* **`SPOT_LIGHT`**
-* **`POINT_LIGHT`**
-* **`AMBIENT_LIGHT`**
-* **`LIGHT_PROBE`**
-* **`PERSPECTIVE_CAMERA`**
-* **`ORTHOGRAPHIC_CAMERA`**
-* **`SKELETON_ANIMATION`**
+### Possible
 
 ## BASIC_MATERIAL
 
@@ -146,6 +132,55 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
     * 3: occlusion map
     * 4: emission map
     * 5: alpha mask map
+
+## DIR_LIGHT
+
+### Property types:
+* **`NAME` (1)** 0-ended string
+* **`CAST_SHADOWS` (2)**: `bool`
+* **`COLOR` (4)**: 3 `float32` (rgb)
+* **`INTENSITY` (40): `float32`
+
+### Possible child objects:
+_None_
+
+## ENTITY
+
+### Property types:
+* **`NAME` (1)** 0-ended string
+* **`POSITION` (30)** 3 float32 (xyz)
+* **`ROTATION` (31)** 4 float32 (xyzw quaternion)
+* **`SCALE` (32)** 3 float32(xyz)
+* **`VISIBLE` (33)** uint8: 1 or 0
+
+### Possible child objects:
+
+Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
+
+* **`SCENE_NODE`**
+* **`ENTITY`**
+* **`SKELETON`**
+* **`MESH_INSTANCE`**
+* **`DIR_LIGHT`**
+* **`SPOT_LIGHT`**
+* **`POINT_LIGHT`**
+* **`AMBIENT_LIGHT`**
+* **`LIGHT_PROBE`**
+* **`PERSPECTIVE_CAMERA`**
+* **`ORTHOGRAPHIC_CAMERA`**
+* **`SKELETON_ANIMATION`**
+
+## LIGHT_PROBE
+
+### Property types:
+* **`NAME` (1)**: 0-ended `string`
+* **`INTENSITY` (1)**: 0-ended `string`
+
+### Possible child objects:
+* **`TEXTURE_2D`**: An equirectangular 360 texture. Meta tags are the same as for `TEXTURE_CUBE`.
+* **`TEXTURE_CUBE`**: Available meta tags:
+    * 0: diffuse probe texture
+    * 1: specular probe texture
 
 ## MESH
 
@@ -181,6 +216,18 @@ _None_
 * **`MATERIAL`**
 * **`SKELETON`**
 
+## POINT_LIGHT
+
+### Property types:
+* **`NAME` (1)** 0-ended string
+* **`CAST_SHADOWS` (2)**: `bool`
+* **`COLOR` (4)**: 3 `float32` (rgb)
+* **`INTENSITY` (40): `float32`
+* **`RADIUS` (41): `float32`
+
+### Possible child objects:
+_None_
+
 ## SCENE
 
 ### Property types:
@@ -215,3 +262,33 @@ Any object that is an instance of a subclass of `SceneNode`, or a `Skeleton`.
 * **`SKELETON`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
+
+
+## SKELETON
+
+### Property types:
+* **`NAME` (1)**: 0-ended string
+
+### Possible child objects:
+* **`SKELETON_JOINT`**: Only the root joints
+
+## SKELETON_JOINT
+
+### Property types:
+* **`NAME` (1)**: 0-ended string
+
+### Possible child objects:
+* **`SKELETON_JOINT`**
+
+## SPOT_LIGHT
+
+### Property types:
+* **`NAME` (1)** 0-ended string
+* **`CAST_SHADOWS` (2)**: `bool`
+* **`COLOR` (4)**: 3 `float32` (rgb)
+* **`INTENSITY` (40): `float32`
+* **`RADIUS` (41): `float32`
+* **`SPOT_ANGLES` (42): 2 `float32`: inner and outer cone angles (radians)
+
+### Possible child objects:
+_None_
