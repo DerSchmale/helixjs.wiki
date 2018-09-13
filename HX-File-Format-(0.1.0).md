@@ -110,6 +110,8 @@ _None_
 
 ### Property types:
 * _**`NAME` (1)**_: 0-ended `string`
+* _**`LOOPING`(111)**_: `bool`, defaults to `1`
+* _**`PLAYBACK_RATE`(112)**_: `float32`, defaults to `1`
 
 ### Possible child objects:
 * **KEY_FRAME**
