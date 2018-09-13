@@ -119,12 +119,12 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ## MESH
 
 ### Property types:
-* **`NAME` (1)** 0-ended `string`
-* **`NUM_VERTICES` (20)** 1 `uint32`
-* **`NUM_INDICES` (21)** 1 `uint32`
-* **`ELEMENT_TYPE` (22)** 1 `uint8`: 0 = points, 1 lines, 2 = line_strip, 3 = line_loop, 4 = triangles, 5 = triangle_strip, 6 = triangle_fan
-* **`INDEX_TYPE` (23)** 1 `uint8`: Value is a data type of `uint16` (21) or `uint32` (22). Use `uint32` only if the vertex count is too high for `uint16`.
-* **`INDEX_DATA` (24)** A list of elements of type `INDEX_TYPE` and length `NUM_INDICES`. If the header defines `PAD_ARRAYS` as `1`, this list will start at the nearest offset that's a multiple of 2 (`uint16`) or 4 (`uint32`)
+* **`NAME` (1)**: 0-ended `string`
+* **`NUM_VERTICES` (20)**: 1 `uint32`
+* **`NUM_INDICES` (21)**: 1 `uint32`
+* **`ELEMENT_TYPE` (22)**: 1 `uint8`: 0 = points, 1 lines, 2 = line_strip, 3 = line_loop, 4 = triangles, 5 = triangle_strip, 6 = triangle_fan
+* **`INDEX_TYPE` (23)**: 1 `uint8`: Value is a data type of `uint16` (21) or `uint32` (22). Use `uint32` only if the vertex count is too high for `uint16`.
+* **`INDEX_DATA` (24)**: A list of elements of type `INDEX_TYPE` and length `NUM_INDICES`. If the header defines `PAD_ARRAYS` as `1`, this list will start at the nearest offset that's a multiple of 2 (`uint16`) or 4 (`uint32`)
 * **`VERTEX_ATTRIBUTE` (25)**: a 0-ended `string` (`name`), followed by 3 `uint8`s: `numComponents`, `dataType`, `streamIndex`. `dataType` must currently be `float32` (30).
 * **`VERTEX_STREAM_DATA` (26)**: A list of `float32`s: vertex-data for a single vertex stream as layed out in the several `VERTEX_ATTRIBUTE` properties. This is the same as you would pass the vertex data to a `Mesh` manually.
 
@@ -158,11 +158,11 @@ Any subclass of `SceneNode`.
 Usually not written in favor of ENTITY.
 
 ### Property types:
-* **`NAME` (1)** 0-ended string
-* **`POSITION` (30)** 3 float32 (xyz)
-* **`ROTATION` (31)** 4 float32 (xyzw quaternion)
-* **`SCALE` (32)** 3 float32(xyz)
-* **`VISIBLE` (33)** uint8: 1 or 0
+* **`NAME` (1)**: 0-ended string
+* **`POSITION` (30)**: 3 float32 (xyz)
+* **`ROTATION` (31)**: 4 float32 (xyzw quaternion)
+* **`SCALE` (32)**: 3 float32(xyz)
+* **`VISIBLE` (33)**: uint8: 1 or 0
 
 ### Possible child objects:
 
