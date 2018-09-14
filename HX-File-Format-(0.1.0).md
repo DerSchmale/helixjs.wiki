@@ -311,9 +311,7 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
 
 * **`SCENE_NODE`**, meta values:
-    * 2: The child is an instance (clone) of the original object defined in the file
 * **`ENTITY`**
-    * 2: The child is an instance (clone) of the original object defined in the file* **`MESH_INSTANCE`**
 * **`DIR_LIGHT`**
 * **`SPOT_LIGHT`**
 * **`POINT_LIGHT`**
