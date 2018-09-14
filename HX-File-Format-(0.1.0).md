@@ -310,16 +310,19 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ### Possible child objects
 Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
 
-* **`SCENE_NODE`**
+* **`SCENE_NODE`**, meta values:
+    * 2: The child is an instance (clone) of the original object defined in the file
 * **`ENTITY`**
-* **`MESH_INSTANCE`**
+    * 2: The child is an instance (clone) of the original object defined in the file* **`MESH_INSTANCE`**
 * **`DIR_LIGHT`**
 * **`SPOT_LIGHT`**
 * **`POINT_LIGHT`**
 * **`AMBIENT_LIGHT`**
 * **`LIGHT_PROBE`**
-* **`PERSPECTIVE_CAMERA`**
+* **`PERSPECTIVE_CAMERA`**, meta values:
+    * 1: camera is default camera
 * **`ORTHOGRAPHIC_CAMERA`**
+    * 1: camera is default camera
 
 ## POINT_LIGHT
 
