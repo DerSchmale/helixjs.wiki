@@ -80,6 +80,7 @@ Each object type maps to a concrete object in Helix.
 * **`SKELETON_POSE` (21)**
 * **`KEY_FRAME` (22)**
 * **`SKYBOX` (23)**
+* **`ENTITY_PROXY` (24)**
 
 # Link List
 
@@ -206,6 +207,40 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 
 * **`SCENE_NODE`**
 * **`ENTITY`**
+* **`ENTITY_PROXY`**
+* **`SKELETON`**
+* **`MESH_INSTANCE`**
+* **`DIR_LIGHT`**
+* **`SPOT_LIGHT`**
+* **`POINT_LIGHT`**
+* **`AMBIENT_LIGHT`**
+* **`LIGHT_PROBE`**
+* **`PERSPECTIVE_CAMERA`**
+* **`ORTHOGRAPHIC_CAMERA`**
+* **`SKELETON_ANIMATION`**
+
+## ENTITY
+
+### Property types:
+* _**`NAME` (1)**_: 0-ended string
+* _**`POSITION` (30)**_: 3 `float32` (xyz)
+* _**`ROTATION` (31)**_: 4 `float32` (xyzw quaternion)
+* _**`SCALE` (32)**_: 3 `float32` (xyz)
+* _**`VISIBLE` (33)**_: `uint8`: 1 or 0
+
+### Possible child objects:
+
+Any object that is an instance of a subclass of `SceneNode` or `Component`, or a `Skeleton`.
+
+* **`SCENE_NODE`**, meta tags:
+    * 0: child is attached as a regular scene node
+    * 1: child is wrapped as the proxy
+* **`ENTITY`**
+    * 0: child is attached as a regular scene node
+    * 1: child is wrapped as the proxy
+* **`ENTITY_PROXY`**
+    * 0: child is attached as a regular scene node
+    * 1: child is wrapped as the proxy
 * **`SKELETON`**
 * **`MESH_INSTANCE`**
 * **`DIR_LIGHT`**
@@ -289,6 +324,7 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 
 * **`SCENE_NODE`**
 * **`ENTITY`**
+* **`ENTITY_PROXY`**
 * **`MESH_INSTANCE`**
 * **`DIR_LIGHT`**
 * **`SPOT_LIGHT`**
@@ -312,6 +348,7 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 
 * **`SCENE_NODE`**, meta values:
 * **`ENTITY`**
+* **`ENTITY_PROXY`**
 * **`DIR_LIGHT`**
 * **`SPOT_LIGHT`**
 * **`POINT_LIGHT`**
@@ -345,6 +382,7 @@ Any subclass of `SceneNode`.
 
 * **`SCENE_NODE`**
 * **`ENTITY`**
+* **`ENTITY_PROXY`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKYBOX`**
@@ -366,6 +404,7 @@ Any object that is an instance of a subclass of `SceneNode`, or a `Skeleton`.
 
 * **`SCENE_NODE`**
 * **`ENTITY`**
+* **`ENTITY_PROXY`**
 * **`SKELETON`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
