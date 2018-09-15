@@ -136,6 +136,8 @@ _None_
 * _**`BLEND_STATE` (71)**_: `uint8`: 0 = None, 2 = Add, 3 = Multiply, 4 = Alpha. If omitted, blend state can still be linked with a `BLEND_STATE` object
 * _**`WRITE_DEPTH` (72)**_: `bool`
 * _**`WRITE_COLOR` (73)**_: `bool`
+* _**`TRANSPARENT` (74)**_: `bool`
+
 
 ### Possible child objects:
 
