@@ -348,6 +348,7 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 ## MORPH_TARGET
 ### Property types:
 * **`NAME` (1)**: 0-ended string
+* **`NUM_ELEMENTS` (9)**: `uint32`, indicated the number of elements in the position and normal data arrays. Must come before `POSITION_DATA` and `NORMAL_DATA`
 * **`POSITION_DATA` (140)**: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
 * _**`NORMAL_DATA` (141)**_: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
 
