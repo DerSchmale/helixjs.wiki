@@ -351,6 +351,9 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`POSITION_DATA` (140)**: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
 * _**`NORMAL_DATA` (141)**_: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
 
+### Possible child objects
+_None_
+
 ## PERSPECTIVE_CAMERA
 ### Property types:
 * _**`NAME` (1)**_: 0-ended string
