@@ -81,6 +81,7 @@ Each object type maps to a concrete object in Helix.
 * **`KEY_FRAME` (22)**
 * **`SKYBOX` (23)**
 * **`ENTITY_PROXY` (24)**
+* **`MORPH_TARGET` (25)**
 
 # Link List
 
@@ -307,7 +308,7 @@ bitangent = cross(tangent, normal) * tangent.w;
 `VERTEX_STREAM_DATA` must appear for every stream index defined in the `VERTEX_ATTRIBUTE` property. The data is interleaved per vertex, in the same order as the `VERTEX_ATTRIBUTE` fields were defined.
 
 ### Possible child objects:
-_None_
+* _**`MORPH_TARGET`**_
 
 ## MESH_INSTANCE
 
@@ -343,6 +344,12 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`LIGHT_PROBE`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
+
+## MORPH_TARGET
+### Property types:
+* **`NAME` (1)**: 0-ended string
+* **`POSITION_DATA` (140)**: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
+* _**`NORMAL_DATA` (141)**_: list of 3 `float32` (xyz), number must match number of vertices of parent Mesh
 
 ## PERSPECTIVE_CAMERA
 ### Property types:
