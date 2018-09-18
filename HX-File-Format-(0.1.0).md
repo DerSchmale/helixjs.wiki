@@ -82,6 +82,7 @@ Each object type maps to a concrete object in Helix.
 * **`SKYBOX` (23)**
 * **`ENTITY_PROXY` (24)**
 * **`MORPH_TARGET` (25)**
+* **`MORPH_ANIMATION` (26)**
 
 # Link List
 
@@ -229,6 +230,7 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
 * **`SKELETON_ANIMATION`**
+* **`MORPH_ANIMATION`**
 
 ## ENTITY
 
@@ -344,6 +346,11 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * **`LIGHT_PROBE`**
 * **`PERSPECTIVE_CAMERA`**
 * **`ORTHOGRAPHIC_CAMERA`**
+
+## MORPH_ANIMATION
+### Property types:
+* _**`NAME` (1)**_: 0-ended string
+* _**`MORPH_WEIGHT`**_: 0-ended string (morph target name) followed by a `float32` (weight value)
 
 ## MORPH_TARGET
 ### Property types:
