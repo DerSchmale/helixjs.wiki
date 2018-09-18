@@ -214,6 +214,7 @@ Helix has a set of built-in uniforms you can access in your shaders when you dec
 
 Similarly, Helix also provides a bunch of default textures for your convenience.
 
+* `hx_dither2D`: a 2D texture used for dithering. Every pixel contains `(cos(randomAngle), sin(randomAngle), randomValue, 1.0)` so it can be used for random offsetting and random rotations.
 * `hx_normalDepthBuffer`: the normal depth buffer of the opaque elements in the scene. 
 * `hx_backbuffer`: The texture containing the rendered opaque objects. If used in a material, it will be considered a transparent material. Using this has a performance impact, especially on mobile devices.
 * `hx_ssao`: The texture containing the SSAO occlusion.
