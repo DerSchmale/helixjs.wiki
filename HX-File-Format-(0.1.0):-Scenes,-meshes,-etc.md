@@ -83,6 +83,7 @@ Each object type maps to a concrete object in Helix.
 * **`ENTITY_PROXY` (24)**
 * **`MORPH_TARGET` (25)**
 * **`MORPH_ANIMATION` (26)**
+* **`SPHERICAL_HARMONICS` (27)**
 
 # Link List
 
@@ -283,10 +284,9 @@ Any object that is an instance of a subclass of `SceneNode` or `Component`, or a
 * _**`INTENSITY` (40)**_: `float32`
 
 ### Possible child objects:
-* **`TEXTURE_2D`**: An equirectangular 360 texture. Meta tags are the same as for `TEXTURE_CUBE`.
-* **`TEXTURE_CUBE`**: Available meta tags:
-    * 0: diffuse probe texture
-    * 1: specular probe texture
+* **`TEXTURE_2D`**: An equirectangular 360 reflection texture.
+* **`TEXTURE_CUBE`**: An cube reflection texture. 
+* **`SPHERICAL_HARMONICS`**: An L2 Spherical Harmonics object containing approximated irradiance data.
 
 
 ## MESH
@@ -480,6 +480,11 @@ Properties may be omitted but if present, every property needs to appear once fo
 ### Possible child object:
 * _**`TEXTURE_2D`**_ Equirectangular 360 texture
 * _**`TEXTURE_CUBE`**_
+
+### SPHERICAL_HARMONICS
+### Property types:
+* **`SH_WEIGHTS` (1)**: a uint8 indicating the level of the band (0 to 2), followed by (2*level + 1) float32 triplets, containing the rgb weights for each band member.
+
 
 ## SPOT_LIGHT
 
