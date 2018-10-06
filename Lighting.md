@@ -96,9 +96,9 @@ It basically just brightens things up a bit overall.
 
 ## Light probes
 
-Light probes are essentially cube maps containing lighting information for all directions in the scene. For specular reflections, these are basically identical to environment maps. However, if the `EXT_shader_texture_lod` extension is supported, the mipmaps of the texture can be used to contain the reflection maps for different roughness values, useful for glossy reflections. Cube maps can also be used to simulate bounced diffuse light.
+Light probes are essentially cube maps containing lighting information for all directions in the scene. For specular reflections, these are basically identical to environment maps. However, if the `EXT_shader_texture_lod` extension is supported, the mipmaps of the texture can be used to contain the reflection maps for different roughness values, useful for glossy reflections. Diffuse light is approximated by L2 Spherical Harmonics, allowing a spherical function to be represented by 9 floats for each colour channel.
 
-The authoring for these types of maps is beyond the scope of this article, but check out [Knald's Lys](https://www.knaldtech.com/lys/) for a tool that can generate these kinds of maps from HDR environment maps.
+The authoring for these types of assets is beyond the scope of this article, but check out [Knald's Lys](https://www.knaldtech.com/lys/) for a tool that can generate specular mip chains kinds and SH files (as `.ash` files) from HDR environment maps. The [Helix Tools](https://github.com/DerSchmale/helixjs-tools) also contains a little web-based tool to generate SH files: https://derschmale.github.io/helixjs-tools/sh-generator/build/index.html
 
 Loading cube maps in Helix can be done by creating little JSON `HCM` files:
 
@@ -106,12 +106,12 @@ Loading cube maps in Helix can be done by creating little JSON `HCM` files:
 {
     "version": "0.1",
     "files": {
-        "negX": "irradiance/negX.jpg",
-        "posX": "irradiance/posX.jpg",
-        "negY": "irradiance/negY.jpg",
-        "posY": "irradiance/posY.jpg",
-        "negZ": "irradiance/negZ.jpg",
-        "posZ": "irradiance/posZ.jpg"
+        "negX": "radiance/negX.jpg",
+        "posX": "radiance/posX.jpg",
+        "negY": "radiance/negY.jpg",
+        "posY": "radiance/posY.jpg",
+        "negZ": "radiance/negZ.jpg",
+        "posZ": "radiance/posZ.jpg"
     },
     "loadMips": false
 }
@@ -120,11 +120,13 @@ Loading cube maps in Helix can be done by creating little JSON `HCM` files:
 And then simply using the `HX.AssetLoader` or `HX.AssetLibrary`:
 
 ```
-assetLibrary.queueAsset("irradiance-map", "irradiance.hcm", HX.AssetLibrary.Type.ASSET, HX.HCM);
+assetLibrary.queueAsset("irradiance-sh", "irradiance.ash", HX.AssetLibrary.Type.ASSET, HX.ASH);
+assetLibrary.queueAsset("specular-map", "specular.hcm", HX.AssetLibrary.Type.ASSET, HX.HCM);
 
 // on load complete:
 
-var skyboxIrradianceTexture = assetLibrary.get("irradiance-map");
+var skyboxDiffuseSH = assetLibrary.get("irradiance-sh");
+var skyboxSpecularTexture = assetLibrary.get("specular-map");
 
 ``` 
 
@@ -169,11 +171,13 @@ This will replace the %m for each mip level.
 Once the cube maps have been loaded, simply create the light probe as such:
 
 ```
-var lightProbe = new HX.LightProbe(skyboxIrradianceTexture, skyboxSpecularTexture);
+var lightProbe = new HX.LightProbe(skyboxDiffuseSH , skyboxSpecularTexture);
 scene.attach(new HX.Entity(lightProbe));
 ```
 
-DDS support would make things easier, obviously, but I don't have the time.
+Alternatively, you can also load DDS cube maps or HDR files, but their filesizes can get quite high.
+
+If you wish to use multiple probes, you need to change the `InitOptions.maxDiffuseProbes` property when initializing the engine.
 
 ## Fixed light set-up
 
